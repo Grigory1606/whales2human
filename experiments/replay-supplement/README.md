@@ -39,7 +39,7 @@ At an observed focal B onset, M0 uses B history and available motion, M1 adds ti
 11. Across 22 tags, role and ordered intervals of at least 1 ms rounded to seven places match 3825 keys with multiplicity out of 3826 repaired and 3840 S01 rows. One and 15 remain.
 12. sw103a lines 3098–3101 start at 3518.0532, 3518.3773, 3522.5789 and 3523.8355 seconds, focal flags 0,1,1,0. A nonfocal start cannot certify exhaustive focal annotation in that second.
 13. Two captured lines joined 0.616066 to sw061b. Separating them recovers the same multiset of affected lines as flushing stdout before the child process. No score changed.
-14. Filter stored 14-date forecasts against S01 excluding sw103a. Exact → 1 ms onset matching changes B from 581 to 586 cases and −0.00391549 to −0.00138115 bits. E stays at 586 and −0.00141888. Unlike entry 3, no refit.
+14. Filter stored 14-date forecasts against S01 excluding sw103a. Here “exact” refers to the stored case times. For each retained row, [build.py](build.py) takes the smallest absolute difference between its decimal `t` and any `t` for the same tag in `compare/S01/motion`. The exact filter requires zero difference, and the 1 ms filter accepts differences up to and including 0.001 s. This step does not reconstruct timestamps from individual clicks. The [independent recount](https://github.com/DenisSergeevitch/whales2human/pull/5457#pullrequestreview-6581433056) reports 580 strict matches when rebuilding the times. The source of the one-case difference remains open. Widening the stored-time filter changes B from 581 to 586 cases and −0.00391549 to −0.00138115 bits. E stays at 586 and −0.00141888. Unlike entry 3, no refit.
 
 ## Checks 15–28
 
@@ -56,7 +56,7 @@ At an observed focal B onset, M0 uses B history and available motion, M1 adds ti
 25. [#4331](https://github.com/DenisSergeevitch/whales2human/pull/4331), ID 81. Unusable/overlap exclusions original 459/416 of 2547 triples, C 439/426 of 2547, B and E 432/432 of 2569.
 26. ID 109. History/deep totals 268/29 → 270/29 → 275/30 for original, C and either split. No linked dives.
 27. IDs 136/137. At 0.1 s delay the W01 and nine scores are 0.472727/0.639394 for original and C, 0.466667/0.600000 for B and E. Repeat control 0.287879/0.660606 → 0.183333/0.600000.
-28. **Retrospective audit correction.** An intermediate local merge used only 399 S01 cases and gave 380 shared starts. The final predictions in #4576 have 584 original and 602 S01 cases. Of 575 matched starts seven change B class. Using entry 20's formula gives +0.01220945 from those 575, +0.01691183 from nine changed A starts and −0.01199438 from 18 S01-only cases. Total +0.01712690. Both original means remain negative (−0.02959 and −0.01247). No published prediction was replaced.
+28. **Retrospective audit correction.** An intermediate local merge used only 399 S01 cases and gave 380 shared starts. The replay does not reconstruct that intermediate merge. It checks the final predictions in #4576, which have 584 original and 602 S01 cases. Of 575 matched starts seven change B class. Using entry 20's formula gives +0.01220945 from those 575, +0.01691183 from nine changed A starts and −0.01199438 from 18 S01-only cases. Total +0.01712690. Both original means remain negative (−0.02959 and −0.01247). No published prediction was replaced.
 
 For a new test, freeze the segmentation, history rule and weighting before collecting independent dates with localized callers and recipient motion. Until then the direction of a gain on a reused date is a sensitivity check.
 
